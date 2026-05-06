@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智慧生产可视化大屏</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="screen-wrapper">
+    <!-- 顶部标题 -->
+    <header class="header">
+      <div class="header-decoration left"></div>
+      <h1 class="header-title">智慧生产可视化大屏</h1>
+      <div class="header-decoration right"></div>
+      <div class="header-time" id="currentTime"></div>
+    </header>
+
+    <!-- 主体内容 -->
+    <main class="main-content">
+      <!-- 左侧面板 -->
+      <aside class="panel panel-left">
+        <div class="panel-box">
+          <div class="panel-header">
+            <span class="panel-title">今日生产概览</span>
+          </div>
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <div class="kpi-value" id="kpiPlan">12,580</div>
+              <div class="kpi-label">计划产量</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value" id="kpiActual">11,942</div>
+              <div class="kpi-label">实际产量</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value" id="kpiRate">95.0%</div>
+              <div class="kpi-label">达成率</div>
+            </div>
+          </div>
+          <div class="chart-container" id="chartTrend"></div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-header">
+            <span class="panel-title">设备运行状态</span>
+          </div>
+          <div class="chart-container" id="chartDevice"></div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-header">
+            <span class="panel-title">产品良品率</span>
+          </div>
+          <div class="chart-container" id="chartQuality"></div>
+        </div>
+      </aside>
+
+      <!-- 中间面板 -->
+      <section class="panel panel-center">
+        <div class="center-top">
+          <div class="kpi-large-row">
+            <div class="kpi-large">
+              <div class="kpi-large-value" id="centerOutput">11,942</div>
+              <div class="kpi-large-label">今日总产量</div>
+            </div>
+            <div class="kpi-large">
+              <div class="kpi-large-value text-green" id="centerOee">88.5%</div>
+              <div class="kpi-large-label">设备综合效率 OEE</div>
+            </div>
+            <div class="kpi-large">
+              <div class="kpi-large-value text-yellow" id="centerGoodRate">98.2%</div>
+              <div class="kpi-large-label">综合良品率</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="center-middle">
+          <div class="panel-header">
+            <span class="panel-title">产线实时运行监控</span>
+          </div>
+          <div class="line-visual" id="lineVisual">
+            <!-- 产线节点由 JS 动态生成 -->
+          </div>
+        </div>
+
+        <div class="center-bottom">
+          <div class="panel-header">
+            <span class="panel-title">各产线产量对比</span>
+          </div>
+          <div class="chart-container" id="chartLines"></div>
+        </div>
+      </section>
+
+      <!-- 右侧面板 -->
+      <aside class="panel panel-right">
+        <div class="panel-box">
+          <div class="panel-header">
+            <span class="panel-title">工单完成情况</span>
+          </div>
+          <div class="chart-container" id="chartOrders"></div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-header">
+            <span class="panel-title">异常告警</span>
+          </div>
+          <div class="alarm-list" id="alarmList">
+            <!-- 告警由 JS 动态生成 -->
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-header">
+            <span class="panel-title">人员出勤分布</span>
+          </div>
+          <div class="chart-container" id="chartStaff"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
