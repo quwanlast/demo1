@@ -7,13 +7,15 @@ function initTrendChart() {
   const option = {
     tooltip: {
       trigger: 'axis',
-      backgroundColor: 'rgba(16, 30, 60, 0.9)',
-      borderColor: '#409eff',
-      textStyle: { color: '#e0e6f0', fontSize: 12 },
+      backgroundColor: '#ffffff',
+      borderColor: '#e8e8e8',
+      borderWidth: 1,
+      textStyle: { color: '#262626', fontSize: 12 },
+      extraCssText: 'box-shadow: 0 2px 8px rgba(0,0,0,0.08);',
     },
     legend: {
       data: ['计划产量', '实际产量'],
-      textStyle: { color: '#8c9bb3', fontSize: 11 },
+      textStyle: { color: '#595959', fontSize: 11 },
       top: 0,
       right: 0,
       itemWidth: 14,
@@ -23,14 +25,14 @@ function initTrendChart() {
     xAxis: {
       type: 'category',
       data: productionData.hours,
-      axisLine: { lineStyle: { color: 'rgba(140, 155, 179, 0.2)' } },
-      axisLabel: { color: '#8c9bb3', fontSize: 10 },
+      axisLine: { lineStyle: { color: '#e8e8e8' } },
+      axisLabel: { color: '#8c8c8c', fontSize: 10 },
       axisTick: { show: false },
     },
     yAxis: {
       type: 'value',
-      splitLine: { lineStyle: { color: 'rgba(140, 155, 179, 0.1)' } },
-      axisLabel: { color: '#8c9bb3', fontSize: 10 },
+      splitLine: { lineStyle: { color: '#f0f0f0' } },
+      axisLabel: { color: '#8c8c8c', fontSize: 10 },
     },
     series: [
       {
@@ -39,11 +41,11 @@ function initTrendChart() {
         data: productionData.trend.plan,
         smooth: true,
         symbol: 'none',
-        lineStyle: { color: '#409eff', width: 2, type: 'dashed' },
+        lineStyle: { color: '#1890ff', width: 2, type: 'dashed' },
         areaStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: 'rgba(64, 158, 255, 0.2)' },
-            { offset: 1, color: 'rgba(64, 158, 255, 0)' },
+            { offset: 0, color: 'rgba(24, 144, 255, 0.15)' },
+            { offset: 1, color: 'rgba(24, 144, 255, 0)' },
           ]),
         },
       },
@@ -54,12 +56,12 @@ function initTrendChart() {
         smooth: true,
         symbol: 'circle',
         symbolSize: 6,
-        lineStyle: { color: '#67c23a', width: 2 },
-        itemStyle: { color: '#67c23a' },
+        lineStyle: { color: '#52c41a', width: 2 },
+        itemStyle: { color: '#52c41a' },
         areaStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: 'rgba(103, 194, 58, 0.3)' },
-            { offset: 1, color: 'rgba(103, 194, 58, 0)' },
+            { offset: 0, color: 'rgba(82, 196, 26, 0.2)' },
+            { offset: 1, color: 'rgba(82, 196, 26, 0)' },
           ]),
         },
       },
@@ -75,16 +77,18 @@ function initDeviceChart() {
   const option = {
     tooltip: {
       trigger: 'item',
-      backgroundColor: 'rgba(16, 30, 60, 0.9)',
-      borderColor: '#409eff',
-      textStyle: { color: '#e0e6f0', fontSize: 12 },
+      backgroundColor: '#ffffff',
+      borderColor: '#e8e8e8',
+      borderWidth: 1,
+      textStyle: { color: '#262626', fontSize: 12 },
+      extraCssText: 'box-shadow: 0 2px 8px rgba(0,0,0,0.08);',
       formatter: '{b}: {c}台 ({d}%)',
     },
     legend: {
       orient: 'vertical',
       right: '2%',
       top: 'center',
-      textStyle: { color: '#8c9bb3', fontSize: 11 },
+      textStyle: { color: '#595959', fontSize: 11 },
       itemWidth: 10,
       itemHeight: 10,
     },
@@ -111,13 +115,15 @@ function initQualityChart() {
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
-      backgroundColor: 'rgba(16, 30, 60, 0.9)',
-      borderColor: '#409eff',
-      textStyle: { color: '#e0e6f0', fontSize: 12 },
+      backgroundColor: '#ffffff',
+      borderColor: '#e8e8e8',
+      borderWidth: 1,
+      textStyle: { color: '#262626', fontSize: 12 },
+      extraCssText: 'box-shadow: 0 2px 8px rgba(0,0,0,0.08);',
     },
     legend: {
       data: ['良品率', '不良率'],
-      textStyle: { color: '#8c9bb3', fontSize: 11 },
+      textStyle: { color: '#595959', fontSize: 11 },
       top: 0,
       right: 0,
       itemWidth: 14,
@@ -127,15 +133,15 @@ function initQualityChart() {
     xAxis: {
       type: 'category',
       data: productionData.quality.categories,
-      axisLine: { lineStyle: { color: 'rgba(140, 155, 179, 0.2)' } },
-      axisLabel: { color: '#8c9bb3', fontSize: 10 },
+      axisLine: { lineStyle: { color: '#e8e8e8' } },
+      axisLabel: { color: '#8c8c8c', fontSize: 10 },
       axisTick: { show: false },
     },
     yAxis: {
       type: 'value',
       max: 100,
-      splitLine: { lineStyle: { color: 'rgba(140, 155, 179, 0.1)' } },
-      axisLabel: { color: '#8c9bb3', fontSize: 10, formatter: '{value}%' },
+      splitLine: { lineStyle: { color: '#f0f0f0' } },
+      axisLabel: { color: '#8c8c8c', fontSize: 10, formatter: '{value}%' },
     },
     series: [
       {
@@ -143,7 +149,7 @@ function initQualityChart() {
         type: 'bar',
         stack: 'total',
         data: productionData.quality.good,
-        itemStyle: { color: '#67c23a', borderRadius: [3, 3, 0, 0] },
+        itemStyle: { color: '#52c41a', borderRadius: [3, 3, 0, 0] },
         barWidth: '40%',
       },
       {
@@ -151,7 +157,7 @@ function initQualityChart() {
         type: 'bar',
         stack: 'total',
         data: productionData.quality.bad,
-        itemStyle: { color: '#f56c6c', borderRadius: [3, 3, 0, 0] },
+        itemStyle: { color: '#f5222d', borderRadius: [3, 3, 0, 0] },
         barWidth: '40%',
       },
     ],
@@ -167,13 +173,15 @@ function initLinesChart() {
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
-      backgroundColor: 'rgba(16, 30, 60, 0.9)',
-      borderColor: '#409eff',
-      textStyle: { color: '#e0e6f0', fontSize: 12 },
+      backgroundColor: '#ffffff',
+      borderColor: '#e8e8e8',
+      borderWidth: 1,
+      textStyle: { color: '#262626', fontSize: 12 },
+      extraCssText: 'box-shadow: 0 2px 8px rgba(0,0,0,0.08);',
     },
     legend: {
       data: ['计划', '实际'],
-      textStyle: { color: '#8c9bb3', fontSize: 11 },
+      textStyle: { color: '#595959', fontSize: 11 },
       top: 0,
       right: 0,
       itemWidth: 14,
@@ -183,21 +191,21 @@ function initLinesChart() {
     xAxis: {
       type: 'category',
       data: productionData.lines.map(l => l.name),
-      axisLine: { lineStyle: { color: 'rgba(140, 155, 179, 0.2)' } },
-      axisLabel: { color: '#8c9bb3', fontSize: 10 },
+      axisLine: { lineStyle: { color: '#e8e8e8' } },
+      axisLabel: { color: '#8c8c8c', fontSize: 10 },
       axisTick: { show: false },
     },
     yAxis: {
       type: 'value',
-      splitLine: { lineStyle: { color: 'rgba(140, 155, 179, 0.1)' } },
-      axisLabel: { color: '#8c9bb3', fontSize: 10 },
+      splitLine: { lineStyle: { color: '#f0f0f0' } },
+      axisLabel: { color: '#8c8c8c', fontSize: 10 },
     },
     series: [
       {
         name: '计划',
         type: 'bar',
         data: productionData.lines.map(l => l.plan),
-        itemStyle: { color: 'rgba(64, 158, 255, 0.6)', borderRadius: [3, 3, 0, 0] },
+        itemStyle: { color: 'rgba(24, 144, 255, 0.5)', borderRadius: [3, 3, 0, 0] },
         barWidth: '30%',
       },
       {
@@ -206,8 +214,8 @@ function initLinesChart() {
         data: productionData.lines.map(l => l.actual),
         itemStyle: {
           color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            { offset: 0, color: '#67c23a' },
-            { offset: 1, color: 'rgba(103, 194, 58, 0.4)' },
+            { offset: 0, color: '#52c41a' },
+            { offset: 1, color: 'rgba(82, 196, 26, 0.5)' },
           ]),
           borderRadius: [3, 3, 0, 0],
         },
@@ -226,13 +234,15 @@ function initOrdersChart() {
     tooltip: {
       trigger: 'axis',
       axisPointer: { type: 'shadow' },
-      backgroundColor: 'rgba(16, 30, 60, 0.9)',
-      borderColor: '#409eff',
-      textStyle: { color: '#e0e6f0', fontSize: 12 },
+      backgroundColor: '#ffffff',
+      borderColor: '#e8e8e8',
+      borderWidth: 1,
+      textStyle: { color: '#262626', fontSize: 12 },
+      extraCssText: 'box-shadow: 0 2px 8px rgba(0,0,0,0.08);',
     },
     legend: {
       data: ['计划数量', '完成数量'],
-      textStyle: { color: '#8c9bb3', fontSize: 11 },
+      textStyle: { color: '#595959', fontSize: 11 },
       top: 0,
       right: 0,
       itemWidth: 14,
@@ -241,14 +251,14 @@ function initOrdersChart() {
     grid: { left: '2%', right: '5%', bottom: '5%', top: '18%', containLabel: true },
     xAxis: {
       type: 'value',
-      splitLine: { lineStyle: { color: 'rgba(140, 155, 179, 0.1)' } },
-      axisLabel: { color: '#8c9bb3', fontSize: 10 },
+      splitLine: { lineStyle: { color: '#f0f0f0' } },
+      axisLabel: { color: '#8c8c8c', fontSize: 10 },
     },
     yAxis: {
       type: 'category',
       data: productionData.orders.categories,
-      axisLine: { lineStyle: { color: 'rgba(140, 155, 179, 0.2)' } },
-      axisLabel: { color: '#8c9bb3', fontSize: 10 },
+      axisLine: { lineStyle: { color: '#e8e8e8' } },
+      axisLabel: { color: '#8c8c8c', fontSize: 10 },
       axisTick: { show: false },
     },
     series: [
@@ -256,7 +266,7 @@ function initOrdersChart() {
         name: '计划数量',
         type: 'bar',
         data: productionData.orders.plan,
-        itemStyle: { color: 'rgba(64, 158, 255, 0.4)', borderRadius: [0, 3, 3, 0] },
+        itemStyle: { color: 'rgba(24, 144, 255, 0.35)', borderRadius: [0, 3, 3, 0] },
         barWidth: '35%',
       },
       {
@@ -265,8 +275,8 @@ function initOrdersChart() {
         data: productionData.orders.finish,
         itemStyle: {
           color: new echarts.graphic.LinearGradient(1, 0, 0, 0, [
-            { offset: 0, color: '#36cfc9' },
-            { offset: 1, color: 'rgba(54, 207, 201, 0.3)' },
+            { offset: 0, color: '#13c2c2' },
+            { offset: 1, color: 'rgba(19, 194, 194, 0.4)' },
           ]),
           borderRadius: [0, 3, 3, 0],
         },
@@ -284,16 +294,18 @@ function initStaffChart() {
   const option = {
     tooltip: {
       trigger: 'item',
-      backgroundColor: 'rgba(16, 30, 60, 0.9)',
-      borderColor: '#409eff',
-      textStyle: { color: '#e0e6f0', fontSize: 12 },
+      backgroundColor: '#ffffff',
+      borderColor: '#e8e8e8',
+      borderWidth: 1,
+      textStyle: { color: '#262626', fontSize: 12 },
+      extraCssText: 'box-shadow: 0 2px 8px rgba(0,0,0,0.08);',
       formatter: '{b}: {c}人 ({d}%)',
     },
     legend: {
       orient: 'vertical',
       right: '2%',
       top: 'center',
-      textStyle: { color: '#8c9bb3', fontSize: 11 },
+      textStyle: { color: '#595959', fontSize: 11 },
       itemWidth: 10,
       itemHeight: 10,
     },

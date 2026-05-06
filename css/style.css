@@ -5,29 +5,31 @@
 }
 
 :root {
-  --bg-dark: #0b1120;
-  --bg-panel: rgba(16, 30, 60, 0.75);
-  --border-color: rgba(64, 158, 255, 0.3);
-  --primary: #409eff;
-  --accent: #67c23a;
-  --warning: #e6a23c;
-  --danger: #f56c6c;
-  --text-main: #e0e6f0;
-  --text-sub: #8c9bb3;
-  --chart-blue: #409eff;
-  --chart-green: #67c23a;
-  --chart-yellow: #e6a23c;
-  --chart-red: #f56c6c;
-  --chart-cyan: #36cfc9;
-  --chart-purple: #9254de;
+  --bg-page: #f0f2f5;
+  --bg-panel: #ffffff;
+  --border-color: #e8e8e8;
+  --border-strong: #d9d9d9;
+  --primary: #1890ff;
+  --accent: #52c41a;
+  --warning: #faad14;
+  --danger: #f5222d;
+  --text-main: #262626;
+  --text-sub: #595959;
+  --text-muted: #8c8c8c;
+  --chart-blue: #1890ff;
+  --chart-green: #52c41a;
+  --chart-yellow: #faad14;
+  --chart-red: #f5222d;
+  --chart-cyan: #13c2c2;
+  --chart-purple: #722ed1;
 }
 
 html, body {
   width: 100%;
   height: 100%;
-  background: var(--bg-dark);
+  background: var(--bg-page);
   color: var(--text-main);
-  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   overflow: hidden;
 }
 
@@ -37,7 +39,7 @@ html, body {
   display: flex;
   flex-direction: column;
   padding: 0.6vw;
-  background: radial-gradient(ellipse at center, #0f1d3a 0%, #0b1120 100%);
+  background: var(--bg-page);
 }
 
 /* 顶部标题 */
@@ -52,26 +54,17 @@ html, body {
 
 .header-title {
   font-size: 2.4vh;
-  font-weight: bold;
-  letter-spacing: 0.3vw;
-  background: linear-gradient(90deg, #fff, #7ec2ff, #fff);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shine 4s linear infinite;
-}
-
-@keyframes shine {
-  0% { background-position: 0% center; }
-  100% { background-position: 200% center; }
+  font-weight: 600;
+  letter-spacing: 0.2vw;
+  color: var(--text-main);
 }
 
 .header-decoration {
   position: absolute;
   top: 50%;
   width: 30vw;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  height: 1px;
+  background: var(--border-strong);
 }
 
 .header-decoration.left { left: 2vw; }
@@ -82,7 +75,7 @@ html, body {
   right: 2vw;
   top: 0.5vh;
   font-size: 1.4vh;
-  color: var(--text-sub);
+  color: var(--text-muted);
 }
 
 /* 主体内容 */
@@ -111,49 +104,27 @@ html, body {
   flex: 1;
   background: var(--bg-panel);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: 1vh 1vw;
+  border-radius: 8px;
+  padding: 1.2vh 1vw;
   display: flex;
   flex-direction: column;
-  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   position: relative;
   overflow: hidden;
-}
-
-.panel-box::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 20px;
-  height: 20px;
-  border-top: 2px solid var(--primary);
-  border-left: 2px solid var(--primary);
-}
-
-.panel-box::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 20px;
-  height: 20px;
-  border-bottom: 2px solid var(--primary);
-  border-right: 2px solid var(--primary);
 }
 
 .panel-header {
   display: flex;
   align-items: center;
-  margin-bottom: 1vh;
+  margin-bottom: 1.2vh;
 }
 
 .panel-title {
-  font-size: 1.6vh;
-  font-weight: bold;
-  padding-left: 0.6vw;
+  font-size: 1.5vh;
+  font-weight: 600;
+  padding-left: 0.5vw;
   border-left: 3px solid var(--primary);
-  color: #fff;
+  color: var(--text-main);
 }
 
 .chart-container {
@@ -166,28 +137,28 @@ html, body {
   display: flex;
   justify-content: space-between;
   gap: 0.5vw;
-  margin-bottom: 1vh;
+  margin-bottom: 1.2vh;
 }
 
 .kpi-card {
   flex: 1;
   text-align: center;
-  padding: 1vh 0.3vw;
-  background: rgba(64, 158, 255, 0.08);
-  border-radius: 4px;
-  border: 1px solid rgba(64, 158, 255, 0.15);
+  padding: 1.2vh 0.3vw;
+  background: #fafafa;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
 }
 
 .kpi-value {
   font-size: 2vh;
-  font-weight: bold;
+  font-weight: 600;
   color: var(--primary);
   margin-bottom: 0.3vh;
 }
 
 .kpi-label {
   font-size: 1.2vh;
-  color: var(--text-sub);
+  color: var(--text-muted);
 }
 
 /* 中间大 KPI */
@@ -202,8 +173,8 @@ html, body {
   height: 100%;
   background: var(--bg-panel);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
-  backdrop-filter: blur(4px);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .kpi-large {
@@ -212,7 +183,7 @@ html, body {
 
 .kpi-large-value {
   font-size: 3.6vh;
-  font-weight: bold;
+  font-weight: 600;
   color: var(--primary);
   margin-bottom: 0.5vh;
 }
@@ -223,7 +194,7 @@ html, body {
 
 .kpi-large-label {
   font-size: 1.4vh;
-  color: var(--text-sub);
+  color: var(--text-muted);
 }
 
 /* 产线可视化 */
@@ -231,11 +202,11 @@ html, body {
   flex: 1;
   background: var(--bg-panel);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: 1vh 1vw;
+  border-radius: 8px;
+  padding: 1.2vh 1vw;
   display: flex;
   flex-direction: column;
-  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   min-height: 0;
 }
 
@@ -265,23 +236,23 @@ html, body {
   right: -50%;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, var(--chart-green), var(--chart-green));
+  background: var(--chart-green);
   z-index: 0;
 }
 
 .line-node.warning:not(:last-child)::after {
-  background: linear-gradient(90deg, var(--chart-yellow), var(--chart-yellow));
+  background: var(--chart-yellow);
 }
 
 .line-node.error:not(:last-child)::after {
-  background: linear-gradient(90deg, var(--chart-red), var(--chart-red));
+  background: var(--chart-red);
 }
 
 .node-icon {
   width: 5vh;
   height: 5vh;
   border-radius: 50%;
-  background: rgba(103, 194, 58, 0.15);
+  background: #f6ffed;
   border: 2px solid var(--chart-green);
   display: flex;
   align-items: center;
@@ -292,25 +263,25 @@ html, body {
 }
 
 .line-node.warning .node-icon {
-  background: rgba(230, 162, 60, 0.15);
+  background: #fffbe6;
   border-color: var(--chart-yellow);
   animation: pulse-warning 2s infinite;
 }
 
 .line-node.error .node-icon {
-  background: rgba(245, 108, 108, 0.15);
+  background: #fff1f0;
   border-color: var(--chart-red);
   animation: pulse-error 1s infinite;
 }
 
 @keyframes pulse-warning {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(230, 162, 60, 0.4); }
-  50% { box-shadow: 0 0 0 8px rgba(230, 162, 60, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(250, 173, 20, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(250, 173, 20, 0); }
 }
 
 @keyframes pulse-error {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 108, 108, 0.4); }
-  50% { box-shadow: 0 0 0 8px rgba(245, 108, 108, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 34, 45, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(245, 34, 45, 0); }
 }
 
 .node-name {
@@ -329,17 +300,17 @@ html, body {
 
 .node-status.normal {
   color: var(--chart-green);
-  background: rgba(103, 194, 58, 0.15);
+  background: #f6ffed;
 }
 
 .node-status.warning {
   color: var(--chart-yellow);
-  background: rgba(230, 162, 60, 0.15);
+  background: #fffbe6;
 }
 
 .node-status.error {
   color: var(--chart-red);
-  background: rgba(245, 108, 108, 0.15);
+  background: #fff1f0;
 }
 
 /* 底部图表 */
@@ -347,11 +318,11 @@ html, body {
   height: 28vh;
   background: var(--bg-panel);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
-  padding: 1vh 1vw;
+  border-radius: 8px;
+  padding: 1.2vh 1vw;
   display: flex;
   flex-direction: column;
-  backdrop-filter: blur(4px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 /* 告警列表 */
@@ -366,8 +337,8 @@ html, body {
 .alarm-item {
   display: flex;
   align-items: center;
-  padding: 0.6vh 0.5vw;
-  background: rgba(245, 108, 108, 0.08);
+  padding: 0.8vh 0.6vw;
+  background: #fff1f0;
   border-left: 3px solid var(--danger);
   border-radius: 0 4px 4px 0;
   font-size: 1.2vh;
@@ -380,14 +351,14 @@ html, body {
 }
 
 .alarm-time {
-  color: var(--text-sub);
+  color: var(--text-muted);
   white-space: nowrap;
   margin-right: 0.5vw;
   font-size: 1.1vh;
 }
 
 .alarm-level {
-  padding: 0.1vh 0.3vw;
+  padding: 0.1vh 0.4vw;
   border-radius: 2px;
   margin-right: 0.5vw;
   font-size: 1vh;
@@ -395,18 +366,21 @@ html, body {
 }
 
 .alarm-level.critical {
-  background: rgba(245, 108, 108, 0.2);
+  background: #fff1f0;
   color: var(--danger);
+  border: 1px solid #ffa39e;
 }
 
 .alarm-level.major {
-  background: rgba(230, 162, 60, 0.2);
+  background: #fffbe6;
   color: var(--warning);
+  border: 1px solid #ffd666;
 }
 
 .alarm-level.minor {
-  background: rgba(64, 158, 255, 0.2);
+  background: #e6f7ff;
   color: var(--primary);
+  border: 1px solid #91d5ff;
 }
 
 .alarm-msg {
@@ -423,6 +397,6 @@ html, body {
 }
 
 .alarm-list::-webkit-scrollbar-thumb {
-  background: var(--border-color);
+  background: #d9d9d9;
   border-radius: 2px;
 }

@@ -12,10 +12,10 @@ const productionData = {
     actual: [1150, 2300, 3650, 4950, 6100, 7200, 8350, 9450, 10600, 11942],
   },
   devices: [
-    { name: '运行中', value: 42, itemStyle: { color: '#67c23a' } },
-    { name: '待机', value: 8, itemStyle: { color: '#e6a23c' } },
-    { name: '故障', value: 3, itemStyle: { color: '#f56c6c' } },
-    { name: '维护', value: 2, itemStyle: { color: '#409eff' } },
+    { name: '运行中', value: 42, itemStyle: { color: '#52c41a' } },
+    { name: '待机', value: 8, itemStyle: { color: '#faad14' } },
+    { name: '故障', value: 3, itemStyle: { color: '#f5222d' } },
+    { name: '维护', value: 2, itemStyle: { color: '#1890ff' } },
   ],
   quality: {
     categories: ['产线A', '产线B', '产线C', '产线D', '产线E'],
@@ -28,11 +28,11 @@ const productionData = {
     finish: [1500, 1850, 1200, 900, 800],
   },
   staff: [
-    { name: '一班', value: 45, itemStyle: { color: '#409eff' } },
-    { name: '二班', value: 42, itemStyle: { color: '#36cfc9' } },
-    { name: '三班', value: 38, itemStyle: { color: '#9254de' } },
-    { name: '休假', value: 8, itemStyle: { color: '#8c9bb3' } },
-    { name: '缺勤', value: 2, itemStyle: { color: '#f56c6c' } },
+    { name: '一班', value: 45, itemStyle: { color: '#1890ff' } },
+    { name: '二班', value: 42, itemStyle: { color: '#13c2c2' } },
+    { name: '三班', value: 38, itemStyle: { color: '#722ed1' } },
+    { name: '休假', value: 8, itemStyle: { color: '#bfbfbf' } },
+    { name: '缺勤', value: 2, itemStyle: { color: '#f5222d' } },
   ],
   lineNodes: [
     { name: '原料入库', icon: '📦', status: 'normal' },
